@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+if [ "$1" = upgrade ] && [ -f /run/rpffree-upgrading ]; then exit 0; fi
+if [ "$1" = install ] && [ -f /run/rpffree-reinstall ] && [ -n "${2:-}" ]; then exit 0; fi
+[ "$1" = install ] && [ -z "${2:-}" ] || {
+    echo 'Nur Erstinstallation. Aktualisierung und Wiederaufnahme sind hier gesperrt.' >&2
+    exit 1
+}
+. /etc/os-release
+[ "$ID" = debian ] && [ "$VERSION_ID" = 13 ] && [ -d /run/systemd/system ] || {
+    echo 'Debian 13 mit laufendem systemd erforderlich.' >&2
+    exit 1
+}
+for p in /var/lib/rpffree-maint /etc/rpffree /var/lib/rpffree /opt/rpffree /usr/lib/rpffree \
+    /etc/systemd/system/rpffree.service /etc/systemd/system/rpffree.service.d \
+    /usr/lib/systemd/system/rpffree.service /run/systemd/system/rpffree.service; do
+    if [ -e "$p" ] || [ -L "$p" ]; then
+        echo "Bestand gefunden ($p). Keine Übernahme oder Änderung." >&2
+        exit 1
+    fi
+done
+if getent passwd rpffree >/dev/null || getent group rpffree >/dev/null; then
+    echo 'Dienstkonto oder Gruppe existiert bereits. Abbruch.' >&2
+    exit 1
+fi

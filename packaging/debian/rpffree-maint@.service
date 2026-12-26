@@ -1,0 +1,10 @@
+[Unit]
+Description=RPfFree maintenance operation
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -IB /usr/lib/rpffree/admin.py worker
+StandardInput=socket
+StandardOutput=socket
+UMask=0077
+LimitCORE=0

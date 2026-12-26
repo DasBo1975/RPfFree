@@ -1,0 +1,34 @@
+[Unit]
+Description=RPfFree – RolePlay for Free
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/var/lib/rpffree/config/settings.json
+
+[Service]
+Type=exec
+User=rpffree
+Group=rpffree
+WorkingDirectory=/usr/lib/rpffree
+EnvironmentFile=/etc/rpffree/service.env
+Environment=RP_DATA=/var/lib/rpffree/data
+Environment=RP_CONFIG=/var/lib/rpffree/config
+Environment=RP_PACKAGED=1
+Environment=RP_NETWORK=/etc/rpffree/network
+ExecStart=/usr/bin/python3 -EsB /usr/lib/rpffree/server.py
+Restart=on-failure
+RestartSec=4
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/rpffree/config /var/lib/rpffree/data
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitCORE=0
+MemorySwapMax=0
+
+[Install]
+WantedBy=multi-user.target

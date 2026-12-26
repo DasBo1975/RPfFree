@@ -1,0 +1,74 @@
+#!/bin/sh
+# RPfFree – RolePlay for Free · DasBo1975 · SPDX-License-Identifier: AGPL-3.0-only
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+umask 077
+die() { echo "RPfFree: $*" >&2; exit 1; }
+[ "$(id -u)" = 0 ] || die 'Als root ausführen.'
+case "$#:${1:-}" in 0:|1:--password-stdin) ;; *) die 'Ungültige Installationsoption.' ;; esac
+[ -r /etc/os-release ] || die 'Debian 13 erforderlich.'
+. /etc/os-release
+[ "$ID" = debian ] && [ "$VERSION_ID" = 13 ] || die 'Nur Debian 13 wird unterstützt.'
+[ -d /run/systemd/system ] && [ "$(cat /proc/1/comm)" = systemd ] || die 'Laufendes systemd als PID 1 erforderlich.'
+exec 8>/run/rpffree-install.lock
+flock -n 8 || die 'Installation läuft bereits.'
+if dpkg-query -W rpffree >/dev/null 2>&1; then
+    die 'Vorhandenes Paket. Keine Aktualisierung. Für eine ausstehende Ersteinrichtung rpffree-setup verwenden.'
+fi
+(
+set -- install
+@PRECHECK@
+)
+# Check both protocol tables before fetching anything. setup also binds the real socket.
+if [ "${1:-}" = --password-stdin ] && awk '$2 ~ /:2008$/ && $4=="0A" {found=1} END{exit !found}' /proc/net/tcp /proc/net/tcp6 2>/dev/null; then
+    die 'Port 8200 ist belegt. Bestehende Dienste bleiben unverändert.'
+fi
+file='@FILE@'
+tmp=$(mktemp -d /var/tmp/rpffree.XXXXXXXX)
+trap 'rm -f -- "$tmp/$file"; rmdir -- "$tmp"' EXIT
+trap 'exit 1' HUP INT TERM
+case "${RP_RELEASE_URL:-}" in
+    '')
+        [ -f "$file" ] && [ ! -L "$file" ] || die 'Debian-Paket fehlt im aktuellen Verzeichnis.'
+        install -m 0644 "$file" "$tmp/$file" ;;
+    '@URL@')
+        curl -q -fsSL --proto =https --proto-redir =https --max-redirs 4 \
+            --max-filesize 67108864 --connect-timeout 15 --max-time 300 \
+            -o "$tmp/$file" "$RP_RELEASE_URL/$file" || die 'HTTPS-Abruf fehlgeschlagen.'
+        chmod 0644 "$tmp/$file" ;;
+    *) die 'Nur HTTPS vom festgelegten Release oder lokale Dateien zulässig.' ;;
+esac
+cd "$tmp"
+printf '%s  %s\n' '@HASH@' "$file" | sha256sum --check --status || die 'Prüfsumme falsch. Paket abgelehnt.'
+[ "$(dpkg-deb -f "$file" Architecture)" = all ] && [ "$(dpkg-deb -f "$file" RPfFree-Repository)" = '@REPO@' ] || die 'Paketquelle oder Architektur falsch.'
+# apt uses the configured, authenticated Debian sources only for missing dependencies.
+apt_safe() {
+    DEBIAN_FRONTEND=noninteractive apt-get -o APT::Get::AllowUnauthenticated=false \
+        -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false \
+        --no-install-recommends --no-remove -y "$@" </dev/null
+}
+fresh=no
+refresh() {
+    if [ "$fresh" = no ]; then apt_safe update; fresh=yes; fi
+}
+[ "$(dpkg-deb -f "$file" Package)" = rpffree ] && [ "$(dpkg-deb -f "$file" Version)" = '@VERSION@' ] || die 'Falsche Paketversion.'
+for dep in python3 ca-certificates adduser systemd-sysv util-linux openssl iproute2; do
+    if [ "$(dpkg-query -W -f='${db:Status-Status}' "$dep" 2>/dev/null || true)" != installed ]; then
+        refresh
+        break
+    fi
+done
+echo 'RPfFree @VERSION@ geprüft. Installiere Anwendung und benötigte Abhängigkeiten.'
+chmod 0711 "$tmp"
+apt_safe install "$tmp/$file"
+state=/var/lib/rpffree-maint
+install -d -m 0700 "$state/current"
+install -m 0600 "$tmp/$file" "$state/current/package.deb"
+printf '%s\n' '{"version":"@VERSION@","sha":"@HASH@"}' > "$state/current/info"
+printf '%s\n' '{"repository":"@REPO@"}' > "$state/manual.json"
+printf '%s\n' '{"channel":"@CHANNEL@","auto":false,"url":"local"}' > "$state/source.json"
+printf '%s\n' '{"installed":"@VERSION@","channel":"@CHANNEL@","repository":"@REPO@","automatic":false,"configured":true,"result":"ready"}' > /var/lib/rpffree/updates.json
+chmod 0644 /var/lib/rpffree/updates.json
+cd /
+/usr/sbin/rpffree-setup "$@"

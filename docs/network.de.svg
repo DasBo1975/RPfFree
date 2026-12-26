@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 202" role="img" aria-labelledby="title">
+<title id="title">Browser — PC oder Mobilgerät · RPfFree — Debian 13 · Textserver — für KI-Antworten · Bild und Stimme — optional</title>
+<rect width="840" height="202" fill="#101d26" rx="14"/>
+<g fill="none" stroke="#eeb578" stroke-width="2.5"><path d="M248 101H309m-8-7 8 7-8 7M529 101h31V54h36m-8-7 8 7-8 7"/><path d="M560 101v47h36" stroke-dasharray="6 5"/><path d="m588 141 8 7-8 7"/></g>
+<g font-family="system-ui,sans-serif" text-anchor="middle">
+<g transform="translate(136 101)">
+<rect x="-108" y="-37" width="216" height="74" rx="10" fill="#21313e"/>
+<text font-size="20" font-weight="bold" fill="#faf4e9" y="-3">Browser</text>
+<text font-size="16" fill="#b8d2db" y="21">PC oder Mobilgerät</text></g>
+<g transform="translate(419 101)">
+<rect x="-108" y="-37" width="216" height="74" rx="10" fill="#eeb578"/>
+<text font-size="20" font-weight="bold" fill="#101d26" y="-3">RPfFree</text>
+<text font-size="16" fill="#263745" y="21">Debian 13</text></g>
+<g transform="translate(710 54)">
+<rect x="-108" y="-37" width="216" height="74" rx="10" fill="#21313e"/>
+<text font-size="20" font-weight="bold" fill="#faf4e9" y="-3">Textserver</text>
+<text font-size="16" fill="#b8d2db" y="21">für KI-Antworten</text></g>
+<g transform="translate(710 148)">
+<rect x="-108" y="-37" width="216" height="74" rx="10" fill="#21313e"/>
+<text font-size="20" font-weight="bold" fill="#faf4e9" y="-3">Bild und Stimme</text>
+<text font-size="16" fill="#b8d2db" y="21">optional</text></g>
+</g></svg>

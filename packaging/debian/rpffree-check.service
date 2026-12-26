@@ -1,0 +1,8 @@
+[Unit]
+Description=RPfFree opt-in release search
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -IB /usr/lib/rpffree/admin.py scheduled
+UMask=0077
+LimitCORE=0

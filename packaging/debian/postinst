@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+[ "$1" = configure ] || exit 0
+if ! getent passwd rpffree >/dev/null; then
+    adduser --quiet --system --group --no-create-home --home /var/lib/rpffree \
+        --shell /usr/sbin/nologin rpffree
+fi
+[ "$(id -u rpffree)" -ne 0 ]
+[ "$(id -gn rpffree)" = rpffree ]
+[ "$(getent passwd rpffree | cut -d: -f6-7)" = /var/lib/rpffree:/usr/sbin/nologin ]
+install -d -o root -g rpffree -m 0750 /var/lib/rpffree
+install -d -o rpffree -g rpffree -m 0700 /var/lib/rpffree/config /var/lib/rpffree/data
+install -d -o root -g root -m 0700 /var/backups/rpffree /var/lib/rpffree-maint /var/cache/rpffree/channel
+systemctl daemon-reload
+if [ ! -f /run/rpffree-upgrading ]; then
+    systemctl enable --now rpffree-maint.socket rpffree-check.timer
+fi
+echo 'RPfFree installiert. Ersteinrichtung mit rpffree-setup abschließen.'

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 340" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#213448"/><stop offset=".47" stop-color="#c47569"/><stop offset=".67" stop-color="#f0a964"/><stop offset="1" stop-color="#30435a"/></linearGradient>
+<linearGradient id="veil"><stop stop-color="#162431"/><stop offset=".28" stop-color="#162431" stop-opacity=".93"/><stop offset=".72" stop-color="#162431" stop-opacity="0"/></linearGradient>
+<path id="fir" d="M0 0l-7 25 4-2-9 24 6-4-10 24 10-4-14 25 16-5v12h8V83l15 5L7 63l10 4L6 43l6 4-9-24 5 2z"/>
+<g id="wood"><use href="#fir" transform="translate(0 40) scale(.8)"/><use href="#fir" transform="translate(14 18)"/><use href="#fir" transform="translate(32 54) scale(.6)"/><use href="#fir" transform="translate(46 0) scale(1.2)"/><use href="#fir" transform="translate(64 42) scale(.83)"/></g>
+<path id="tower" d="M0 0h19v-38l3-6h-3l-9-38-9 38h-3l2 6z"/><filter id="grain"><feTurbulence baseFrequency=".7" numOctaves="3"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1100v340H0z"/>
+<circle cx="794" cy="146" r="60" fill="#ffdf97"/><circle cx="794" cy="146" r="69" fill="none" stroke="#ffe2aa" opacity=".45"/>
+<g fill="#fff1d2"><circle cx="730" cy="48" r="1"/><circle cx="845" cy="20" r="1.5"/><circle cx="964" cy="46" r="1"/><circle cx="650" cy="90" r="2"/><circle cx="905" cy="34" r="1"/><path d="M710 66l2 7 6 1-6 1-2 8-1-8-6-1 6-1zM890 80l1 5 5 1-5 1-1 6-1-6-5-1 5-1z"/></g>
+<path fill="#925e60" d="M320 202l205-97 65 35 50-20 123 67 34-28 25 18 98-71 37 31 130-69 56 135z"/>
+<path fill="#604d60" d="M390 203l198-72 66 40 14-9 111 42 46-15 24-19 18 7 103-45 89-62 60 41v104H400z"/>
+<g fill="#34384e"><path d="M750 220l84-18 37-45 47-9 11 8 105-46 66 24v89z"/><use href="#tower" transform="translate(890 161) scale(.66)"/><use href="#tower" transform="translate(918 160) scale(1.22)"/><use href="#tower" transform="translate(945 150) scale(.78)"/><path d="M893 157v-25l21-22 31 24v28zM930 65V40l22 4-22 7z"/></g>
+<path stroke="#ffca70" stroke-width="3" d="M930 124v6m-18 3v5m37-15v5m-51 9v4"/>
+<path fill="#233445" d="M1100 145l-85 30-87 6-48 24-53 11 150 8 123-8zM310 70l266 56 58 48 129 42-220 15z"/>
+<path d="M752 219h74l-44 4 50 4-77 3 51 3-11 3h54l-95 6 56 3-90 9 161 3-91-6 50-5-11-3 50-9-66-5 52-6z" fill="#ffc984" opacity=".75"/>
+<g fill="#152938"><use href="#wood" transform="translate(966 117)"/><use href="#wood" transform="translate(1030 64) scale(1.7)"/><use href="#wood" transform="translate(611 140) scale(.94)"/><use href="#wood" transform="translate(552 90) scale(1.42)"/><path d="M0 90l608 108 126 36-63 7 3 16 213 36 61-30-22-6 120-41 54 4v120H0z"/></g>
+<g fill="#0c1a26"><use href="#wood" transform="translate(963 194) scale(1.8)"/><use href="#wood" transform="translate(1036 85) scale(2.6)"/><use href="#wood" transform="translate(482 40) scale(2.7)"/><path d="M0 287l650-20 150 57 161-19 139-57v92H0z"/></g>
+<path fill="url(#veil)" d="M0 0h1100v340H0z"/><path filter="url(#grain)" opacity=".07" d="M0 0h1100v340H0z"/>
+</svg>

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+case "$1" in
+    remove)
+        [ -f /run/rpffree-removing ] || { echo 'Bitte rpffree-admin remove mit Datenentscheidung verwenden.' >&2; exit 1; }
+        systemctl disable --now rpffree.service rpffree-maint.socket rpffree-check.timer ;;
+    upgrade) [ -f /run/rpffree-upgrading ] || exit 1 ;;
+    deconfigure) exit 1 ;;
+esac

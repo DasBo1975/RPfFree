@@ -1,0 +1,11 @@
+Package: rpffree
+Version: 0.9.24~beta1-1
+Section: games
+Priority: optional
+Architecture: all
+Maintainer: DasBo1975 <dasbo1975@outlook.de>
+Depends: python3 (>= 3.13), adduser, ca-certificates, systemd-sysv, util-linux, openssl, iproute2
+Description: RPfFree – RolePlay for Free
+ Private single-workspace role-playing interface.
+ Optional model servers are configured separately.
+ Single-user beta for Debian 13.
