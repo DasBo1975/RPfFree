@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 EPOCH = "1798300800"
 release = runpy.run_path(str(HERE / 'release_version.py'))['release']
-PUBLIC_README_HASH = "27295a8a7d8797c4ec878e351fe30357b7dfe3d7f7865dc50e5a6007fdc17934"
+PUBLIC_README_HASH = "f7027ddf1e9ea019d137c1fd4efea28a0dc45bfae922bf0f8da32961f4e20d59"
 LICENSE_HASH = "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
 
 
@@ -73,7 +73,10 @@ def build(tree,repo):
                  'packaging/debian/maintenance.md', 'packaging/debian/proxy.md',
                  'docs/start.de.md', 'docs/start.en.md', 'docs/trust.md', 'docs/library.de.md',
                  'docs/library.en.md', 'docs/operations.de.md', 'docs/operations.en.md',
-                 'docs/network.de.svg', 'docs/network.en.svg'):
+                 'docs/network.de.svg', 'docs/network.en.svg',
+                 'docs/screenshots/play.png', 'docs/screenshots/encounter.png',
+                 'docs/screenshots/library.png', 'docs/screenshots/editor.png',
+                 'docs/screenshots/settings.png', 'docs/screenshots/status.png'):
         write(docs / name, (PROJECT / name).read_bytes())
     write(docs / 'copyright',
           'RPfFree – RolePlay for Free\nCopyright © 2026 DasBo1975 · Original contributions\nLicense: AGPL-3.0-only\n\n'

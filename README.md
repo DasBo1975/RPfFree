@@ -12,7 +12,7 @@ Projektkontakt · <dasbo1975@outlook.de>
 
 ## Deutsch
 
-Du steuerst deine Figur. Andere Figuren und der Erzähler antworten über einen Sprachmodellserver deiner Wahl. Du kannst direkt mit einer Szene anfangen oder Figuren, Orte und Geheimnisse in einer eigenen Bibliothek vorbereiten.
+Du spielst deine Figur im Browser. Ein Sprachmodell übernimmt die anderen Figuren und den Erzähler. Starte mit einer einzigen Szene oder bereite eine eigene Welt vor. RPfFree läuft auf deinem Rechner oder Server. Den Modellserver wählst du selbst.
 
 **Beta 1 für Debian 13.** Nur für einen neuen, geschützten Einzelarbeitsplatz. Sichere vorhandene Daten. Keine Modelle oder fremden Spielinhalte enthalten.
 
@@ -20,13 +20,43 @@ Du steuerst deine Figur. Andere Figuren und der Erzähler antworten über einen 
 
 [Manuell aktualisieren](docs/operations.de.md) und [SHA-256 prüfen](docs/trust.md). Die optionale GitHub-Suche zeigt Versionen und Änderungen. Die Installation erfolgt in der Debian-Konsole.
 
-![Vom Browser über RPfFree zum Textserver und optional zu Bild und Stimme](docs/network.de.svg)
+### Eine Szene, mehrere Perspektiven
+
+*Auf der Nebelinsel leuchtet zum ersten Mal seit dreißig Jahren der Turm. Mira vertraut dir den Kompass an. Jorin hält die Überfahrt für zu riskant. Wem hörst du zu?*
+
+![Dreispaltige Spielansicht mit Szene und Figuren links, Gespräch in der Mitte und Beziehungen zu Ari rechts](docs/screenshots/play.png)
+
+- **Begegnungen.** Sprich zwei Reisende am Kai an. Aus beiden können Nebenfiguren werden, auch ohne Namen. Du kannst sie selbst hinzufügen, Vorschläge bestätigen oder die Übernahme automatisieren.
+- **Gedächtnis und Wissen.** Wer war dabei, als du die Karte gefunden hast? RPfFree berücksichtigt, was jede Figur miterlebt hat und welche Geheimnisse sie kennt.
+- **Persönlichkeit und Entwicklung.** Figuren haben eigene Motive und können von sich aus handeln. „Beziehungen im Blick“ zeigt, wie sie zu dir oder zueinander stehen. Ein Klick führt zum auslösenden Beitrag.
+- **Handlung und Spielstil.** Tagebuch und offene Handlungsstränge helfen dir, Versprechen und Vorhaben weiterzuverfolgen. Der Spielstatus zeigt aktive Regeln. Erklärte Einstellungen steuern unter anderem Eigeninitiative, Gesprächigkeit und Erzählweise.
+- **Eigene Bibliothek.** Importiere und exportiere Charakterkarten, Welten und Lorebooks. [Formate und Grenzen](docs/library.de.md) erklären, welche Angaben beim Austausch erhalten bleiben.
+- **Stimmen und Speicherung.** Mit einem optionalen Sprachserver wechseln sich Erzähler und Figuren mit eigenen Stimmen ab. Spiele eine temporäre Szene oder speichere eine Geschichte zum Weiterspielen.
+
+<details>
+<summary>Fünf weitere Ansichten aus der Beispielgeschichte</summary>
+
+Die folgenden Aufnahmen zeigen die echte Oberfläche mit eigens geschriebenen Beispieldialogen.
+
+![Zwei Reisende gemeinsam als Nebenfiguren übernehmen oder ablehnen](docs/screenshots/encounter.png)
+
+![Charakterbibliothek mit Suche, Filtern und Austauschfunktionen](docs/screenshots/library.png)
+
+![Miras Charakterprofil mit Aussehen, Persönlichkeit, Ausdrucksweise und Beziehungen](docs/screenshots/editor.png)
+
+![Einstellungen nach Themen und Geltungsbereich](docs/screenshots/settings.png)
+
+![Geöffneter Spielstatus mit aktiven Regeln und deaktiviertem Hilfsmodell](docs/screenshots/status.png)
+
+</details>
 
 ### Was brauche ich?
 
 - Einen eigenen Rechner oder vorbereiteten Container mit Debian 13 und systemd. Zur Installation brauchst du Administrationsrechte. Proxmox und eine Grafikkarte sind für RPfFree selbst entbehrlich.
 - Einen aktuellen Browser. Die Bibliothek funktioniert schon ohne Modell. Für Antworten brauchst du einen laufenden Textserver mit geladenem Modell. Wir empfehlen KoboldCpp. Alternativen findest du in der [Einrichtung](docs/start.de.md).
 - Einen vertraulichen Arbeitsplatz. Alle angemeldeten Geräte teilen dieselben Daten. Gib den Dienst nicht ins Internet frei.
+
+[So arbeiten Browser, RPfFree und die Modellserver zusammen](docs/network.de.svg)
 
 ### Der kürzeste Weg zur ersten Szene
 
